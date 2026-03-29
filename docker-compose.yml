@@ -1,0 +1,12 @@
+services:
+  quiz-bot:
+    build: .
+    container_name: quiz-bot
+    environment:
+      - TELEGRAM_BOT_TOKEN=${BOT_TOKEN}
+      - MONGO_URI=${MONGODB_URI}
+      - OWNER_IDS=${OWNER_IDS}
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+      - ./collections/:/app/oakbot/collections/
